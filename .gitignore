@@ -1,0 +1,16 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Sensitive files
+*.pem
+*.key
+.env
+credentials
+
+# Windows files
+Thumbs.db
+Desktop.ini
