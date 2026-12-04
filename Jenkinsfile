@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent any
 
@@ -11,7 +10,6 @@ pipeline {
 
         stage('Verify Source Code') {
             steps {
-                echo 'Checking CloudGuard repository'
                 bat 'dir'
             }
         }
@@ -54,4 +52,3 @@ pipeline {
         }
     }
 }
-```
