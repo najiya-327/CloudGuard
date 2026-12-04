@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -15,19 +16,42 @@ pipeline {
             }
         }
 
-        stage('Pipeline Completed') {
+        stage('Terraform Format Check') {
             steps {
-                echo 'CloudGuard pipeline executed successfully!'
+                bat '"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe\\terraform.exe" fmt -check -recursive Terraform'
+            }
+        }
+
+        stage('Terraform Initialization') {
+            steps {
+                dir('Terraform') {
+                    bat '"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe\\terraform.exe" init -backend=false'
+                }
+            }
+        }
+
+        stage('Terraform Validation') {
+            steps {
+                dir('Terraform') {
+                    bat '"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe\\terraform.exe" validate'
+                }
+            }
+        }
+
+        stage('Checkov Security Scan') {
+            steps {
+                bat '"C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\checkov" -d Terraform --framework terraform'
             }
         }
     }
 
     post {
         success {
-            echo 'Build completed successfully.'
+            echo 'CloudGuard pipeline completed successfully!'
         }
         failure {
-            echo 'Build failed. Please check the console output.'
+            echo 'Pipeline failed. Check the console output.'
         }
     }
 }
+```
