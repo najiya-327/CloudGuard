@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -36,6 +37,22 @@ pipeline {
             }
         }
 
+        stage('TFLint Initialization') {
+            steps {
+                dir('Terraform') {
+                    bat '"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\TerraformLinters.tflint_Microsoft.Winget.Source_8wekyb3d8bbwe\\tflint.exe" --init'
+                }
+            }
+        }
+
+        stage('TFLint Code Analysis') {
+            steps {
+                dir('Terraform') {
+                    bat '"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\TerraformLinters.tflint_Microsoft.Winget.Source_8wekyb3d8bbwe\\tflint.exe"'
+                }
+            }
+        }
+
         stage('Checkov Security Scan') {
             steps {
                 bat '"C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\checkov" -d Terraform --framework terraform'
@@ -52,3 +69,4 @@ pipeline {
         }
     }
 }
+```
