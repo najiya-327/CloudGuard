@@ -1,4 +1,6 @@
-﻿terraform {
+terraform {
+  required_version = ">= 1.5.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -15,5 +17,6 @@ provider "aws" {
 data "aws_caller_identity" "current" {}
 
 output "aws_account_id" {
-  value = data.aws_caller_identity.current.account_id
+  description = "AWS account ID connected to the CloudGuard project."
+  value       = data.aws_caller_identity.current.account_id
 }
