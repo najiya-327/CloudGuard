@@ -1,4 +1,4 @@
-\# CloudGuard – AWS Cloud Security Monitoring and DevSecOps Automation Platform
+\# CloudGuard – AWS Cloud Security Monitoring and DevSecOps Automation
 
 
 
@@ -6,11 +6,11 @@
 
 
 
-CloudGuard is an AWS cloud security monitoring and DevSecOps automation project designed to monitor important AWS activities, identify potential security issues, and send automated email notifications.
+CloudGuard is an AWS cloud security monitoring and DevSecOps project that monitors selected AWS security activities, audits IAM access keys and sends automated email notifications.
 
 
 
-The project combines AWS native services, Python, Terraform, GitHub, and DevOps security tools to build a more secure and automated cloud environment.
+It combines AWS services, Python, Terraform, GitHub and Jenkins to implement cloud security monitoring and infrastructure validation.
 
 
 
@@ -18,21 +18,19 @@ The project combines AWS native services, Python, Terraform, GitHub, and DevOps 
 
 
 
-\- Monitor important AWS management activities.
+\- Monitor AWS management activities.
 
-\- Detect changes to EC2 security group rules.
+\- Detect EC2 security group rule changes.
 
 \- Send automated security alerts through email.
 
-\- Audit IAM user access keys using Python.
+\- Audit IAM access keys using Python.
 
-\- Manage infrastructure configuration using Terraform.
+\- Manage existing AWS infrastructure using Terraform.
 
-\- Maintain project code using Git and GitHub.
+\- Maintain source code using Git and GitHub.
 
-\- Introduce automated infrastructure validation and security scanning.
-
-\- Build a CI/CD workflow using Jenkins.
+\- Automate Terraform validation and security scanning using Jenkins.
 
 
 
@@ -40,7 +38,7 @@ The project combines AWS native services, Python, Terraform, GitHub, and DevOps 
 
 
 
-The main security monitoring workflow is:
+\### Security Monitoring
 
 
 
@@ -48,7 +46,7 @@ CloudTrail → EventBridge → AWS Lambda → Amazon SNS → Email Notification
 
 
 
-Additional IAM auditing workflow:
+\### IAM Access Key Auditing
 
 
 
@@ -56,11 +54,11 @@ Python IAM Auditor → IAM Access Key Checks → Amazon SNS → Email Report
 
 
 
-Planned DevSecOps workflow:
+\### DevSecOps Pipeline
 
 
 
-GitHub → Jenkins → Terraform Validation → TFLint → Checkov → Terraform Plan → Manual Approval
+GitHub → Jenkins → Terraform Format Check → Terraform Validation → TFLint → Checkov
 
 
 
@@ -76,27 +74,31 @@ GitHub → Jenkins → Terraform Validation → TFLint → Checkov → Terraform
 
 | Amazon EventBridge | Detects selected EC2 security group changes. |
 
-| AWS Lambda | Processes security events and performs automated auditing. |
+| AWS Lambda | Processes security events and performs IAM auditing. |
 
 | Amazon SNS | Sends security notifications through email. |
 
 | Amazon S3 | Stores CloudTrail audit logs. |
 
-| AWS IAM | Manages permissions for Lambda and auditing operations. |
+| AWS IAM | Manages permissions for AWS resources and Lambda functions. |
 
-| Amazon EC2 Security Groups | Provides a controlled environment for testing security rule changes. |
-
-
-
-\## 5. Security Monitoring Implementation
+| Amazon EC2 | Provides security groups for monitoring and testing. |
 
 
 
-CloudTrail records AWS management events. EventBridge monitors selected EC2 API activities related to security group rule creation, modification, and removal.
+\## 5. Security Monitoring
 
 
 
-When a matching event is detected, EventBridge invokes the CloudGuard Lambda function. Lambda processes the event and publishes a notification to the SNS topic. The subscribed email address receives the security alert.
+CloudTrail records AWS management events. EventBridge monitors selected EC2 security group API activities, including rule creation, modification and removal.
+
+
+
+When a matching event occurs, EventBridge invokes the CloudGuard Audit Notifier Lambda function. Lambda processes the event and publishes a notification to Amazon SNS.
+
+
+
+The subscribed email address receives the security alert.
 
 
 
@@ -104,11 +106,11 @@ When a matching event is detected, EventBridge invokes the CloudGuard Lambda fun
 
 
 
-A separate Python-based Lambda function performs IAM access key auditing.
+CloudGuard includes a Python-based Lambda function for IAM access key auditing.
 
 
 
-The auditing process checks:
+It checks:
 
 
 
@@ -120,31 +122,45 @@ The auditing process checks:
 
 
 
-The function generates an audit report and sends the result through Amazon SNS.
+The function generates an audit report and sends it through Amazon SNS.
 
 
 
-\## 7. Infrastructure as Code
+\## 7. Infrastructure as Code – Terraform
 
 
 
-Terraform is used to introduce infrastructure as code into the project.
+Terraform is used to manage and track selected existing AWS infrastructure.
 
 
 
-The initial Terraform configuration establishes an AWS provider connection and retrieves the current AWS account identity.
+The configuration includes:
 
 
 
-Further infrastructure management will be developed carefully to avoid creating duplicate resources or changing existing AWS configurations unexpectedly.
+\- AWS account information.
+
+\- Existing S3 audit log bucket.
+
+\- CloudGuard Lambda functions.
+
+\- SNS notification topic.
+
+\- EventBridge security monitoring rule.
+
+\- EventBridge Lambda target.
+
+
+
+Terraform formatting, initialization, validation and planning have been successfully tested.
+
+
+
+The final Terraform plan confirmed that the configuration matches the tracked AWS infrastructure without requiring changes.
 
 
 
 \## 8. DevSecOps Tools
-
-
-
-The project is being extended with the following tools:
 
 
 
@@ -156,83 +172,99 @@ The project is being extended with the following tools:
 
 | Git | Version control. |
 
-| GitHub | Source code hosting and collaboration. |
+| GitHub | Source code hosting. |
 
-| TFLint | Terraform configuration linting. |
+| Jenkins | Automates the CI pipeline. |
 
-| Checkov | Infrastructure as Code security scanning. |
+| TFLint | Checks Terraform configuration. |
 
-| Jenkins | CI/CD pipeline automation. |
-
-
-
-\## 9. Testing and Results
+| Checkov | Performs infrastructure security scanning. |
 
 
 
-The following functionality has been tested:
+\## 9. Jenkins CI Pipeline
 
 
 
-\- Successful AWS account connection through Terraform.
+A Jenkins pipeline is integrated with the CloudGuard GitHub repository.
+
+
+
+The pipeline performs:
+
+
+
+1\. Source code verification.
+
+2\. Terraform formatting check.
+
+3\. Terraform initialization.
+
+4\. Terraform validation.
+
+5\. TFLint initialization.
+
+6\. TFLint code analysis.
+
+7\. Checkov security scanning.
+
+
+
+\### Security Scan Results
+
+
+
+\- Passed checks: 1
+
+\- Failed checks: 0
+
+\- Skipped checks: 0
+
+
+
+The Jenkins pipeline completed successfully.
+
+
+
+\## 10. Testing and Results
+
+
+
+The following functionalities have been implemented and tested:
+
+
+
+\- AWS account connectivity through Terraform.
 
 \- CloudTrail management event recording.
 
 \- EventBridge detection of EC2 security group changes.
 
-\- Lambda execution and SNS notification delivery.
+\- Lambda execution.
 
-\- Email alerts for security group rule creation and removal.
+\- SNS email notification delivery.
 
-\- Python IAM access key audit execution.
+\- IAM access key auditing.
 
-\- Successful Git commit and GitHub repository upload.
+\- Terraform resource tracking and validation.
 
+\- GitHub source code integration.
 
+\- Successful Jenkins CI pipeline execution.
 
-\## 10. Project Limitations
-
-
-
-Some AWS security services, including GuardDuty, Security Hub, and IAM Access Analyzer, are unavailable in the current AWS Builder account.
+\- TFLint and Checkov validation.
 
 
 
-Therefore, CloudGuard uses custom monitoring and Python-based auditing to demonstrate important cloud security concepts.
+\## 11. Conclusion
 
 
 
-Real-time IAM access key event monitoring is also limited by the account's regional restrictions. The project uses scheduled or manually triggered Python auditing instead.
+CloudGuard demonstrates AWS cloud security monitoring, automated email notifications, IAM access key auditing and DevSecOps practices.
 
 
 
-\## 11. Future Enhancements
-
-
-
-\- Complete Terraform infrastructure management.
-
-\- Integrate TFLint and Checkov.
-
-\- Develop a Jenkins CI/CD pipeline.
-
-\- Automate Terraform validation and security checks.
-
-\- Improve security reporting and documentation.
-
-\- Extend monitoring to additional AWS activities.
-
-
-
-\## 12. Project Status
-
-
-
-The core AWS security monitoring and notification workflow has been implemented and tested.
-
-
-
-Terraform connectivity and GitHub version control are established. DevSecOps automation and CI/CD integration are planned as the next development stages.
+The project combines AWS services with Terraform, GitHub and Jenkins to provide security monitoring and automated infrastructure validation.
 
 
 
@@ -244,5 +276,5 @@ Terraform connectivity and GitHub version control are established. DevSecOps aut
 
 \*\*Domain:\*\* AWS Cloud Security and DevSecOps  
 
-\*\*Repository:\*\* GitHub
+\*\*Repository:\*\* https://github.com/najiya-327/CloudGuard
 
