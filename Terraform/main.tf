@@ -99,4 +99,3 @@ output "sns_topic_arn" {
   description = "CloudGuard security alerts SNS topic ARN."
   value       = data.aws_sns_topic.security_alerts.arn
 }
-this_is_an_intentional_test_error
