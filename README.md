@@ -278,3 +278,4 @@ The project combines AWS services with Terraform, GitHub and Jenkins to provide 
 
 \*\*Repository:\*\* https://github.com/najiya-327/CloudGuard
 
+Automatic Jenkins trigger testing.
